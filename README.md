@@ -1,6 +1,8 @@
 # Regional Facial PAD Training and Cross-Dataset Evaluation
 
-This repository contains the training, evaluation, diagnostics and plotting code. Both notebooks start with empty outputs. Keep the directories together and run each notebook in its own directory.
+Description: Training, evaluation, diagnostics and figure-generation code for landmark-guided regional facial PAD, with appearance controls and a fresh NUAA print-attack experiment.
+
+The Revision notebook includes executed results. The Upgrade notebook preserves the auxiliary training run. Keep the directories together and run each notebook from its own directory.
 
 1. Follow [the environment and data instructions](Upgrade/README.md) in Upgrade. Run MultiDataset.ipynb to extract features, train the appearance models and generate results. Run python audit.py after executing the complete notebook.
 2. Open Revision/RegionalPAD.ipynb in the same environment. It fits the source and landmark classifiers, generates the diagram and figures, and checks the reconstructed detector. For a scripted run use python notebook.py from Revision. Four official CelebA annotation files are downloaded and checked in ARRAY_CACHE/official. The experiment uses landmark metadata for 202,599 records.
