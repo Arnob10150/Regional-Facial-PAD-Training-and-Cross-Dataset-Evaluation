@@ -12,8 +12,7 @@ md("""# Disguise makeup presentation attack detection
 
 The PAD results are aggregate measurements from the supplied Access study. The original 1,572 source images and SiW-Mv2 protocol files are absent. No PDF photograph enters the pipeline. MT and CelebA serve as appearance controls only. Run the sibling Upgrade notebook first to rebuild the auxiliary scores, representations and metadata on a new computer.""")
 code("""from pathlib import Path
-import os,torch,json,fitz
-Path('figures').mkdir(exist_ok=True)
+import os,torch,json,fitz,runpy
 import pandas as pd
 from IPython.display import Image as InlineImage,display,Markdown
 from PIL import Image
@@ -32,19 +31,25 @@ md("## 3. Draw the architecture and regenerate the photo panels from verified re
 code(src('diagram')+'\nbuild()')
 code("""import shutil
 exe=shutil.which('drawio') or os.path.expandvars(r'%LOCALAPPDATA%\\Programs\\draw.io\\draw.io.exe')
-if os.getenv('REEXPORT_DRAWIO','1')=='1' and Path(exe).is_file():
+if os.getenv('REEXPORT_DRAWIO')=='1' and Path(exe).is_file():
     opts={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
     subprocess.run([exe,'--export','--format','pdf','--crop','--border','3','--output','figures/architecture.pdf','Architecture.drawio'],check=True,timeout=240,**opts)
 else:
-    print('Export Architecture.drawio to figures/architecture.pdf with draw.io to display the diagram.')
-""")
+    print('Using supplied draw.io export. Export Architecture.drawio after edits.')
+assert Path('figures/architecture.pdf').is_file()""")
 code(src('plates')+'\ndraw()')
 code(src('tradeoff'))
 md("## 4. Article and supplementary figures")
 code("""for name,title in [('01_pairs','1 · Within-identity annotation changes'),('architecture','2 · Regional detection architecture'),('risk','3 · Decision costs and fold variability'),('rank','4 · Material-specific rankings'),('05_embedding','5 · Auxiliary embeddings'),('06_groups','6 · Groups and examples'),('07_outcomes','7 · Classification outcomes'),('alignment','8 · Source information after normalization'),('03_grid','S1 · MT makeup'),('04_grid','S2 · MT non-makeup'),('06_maps','S3 · Appearance responses'),('07_errors','S4 · Auxiliary misclassifications')]:
     display(Markdown('### '+title))
-    if name!='architecture' or Path('figures/architecture.pdf').exists():panel('figures/'+name+'.pdf')""")
-md("""## 5. Reconstructed PAD training
+    panel('figures/'+name+'.pdf')""")
+md("## 5. Fresh NUAA print-attack evaluation")
+code("""from fetch_nuaa import fetch
+from print_pad import extract
+fetch()
+extract()
+runpy.run_path('nuaa_experiment.py',run_name='__main__')""")
+md("""## 6. Reconstructed PAD training
 The next cells define the full-face and seven independent MobileNetV2 encoders, style bank, whitening, triplet losses, spatial weights and fusion. The forward check uses two unlabelled MT inputs to verify tensor dimensions. It cannot measure PAD. The training call uses a dedicated attack-labelled manifest only.""")
 for name in ['model','inputs','train']:code(src(name))
 code("""weights=Path('../work/mobilenet_v2-7ebf99e0.pth')
@@ -75,7 +80,6 @@ else:
     print('Original PAD training unavailable. No authorized 1,572-image manifest was found. No substitute labels were used.')""")
 file=Path('RegionalPAD.ipynb')
 nb.write(book,file)
-if os.getenv('BUILD_ONLY')=='1':raise SystemExit(0)
 client=NotebookClient(book,kernel_name=os.environ.get('ARRAY_KERNEL','python313'),timeout=86400)
 with client.setup_kernel():
     for i,c in enumerate(book.cells):
