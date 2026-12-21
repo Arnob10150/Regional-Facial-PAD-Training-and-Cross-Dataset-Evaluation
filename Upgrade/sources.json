@@ -1,0 +1,17 @@
+[
+  {
+    "source": "CelebA shard 0",
+    "bytes": 500402070,
+    "sha256": "9f349da30bb755c3af41929270d6c5560121dd09121616980f05cb4e7b00b988"
+  },
+  {
+    "source": "CelebA shard 1",
+    "bytes": 498251284,
+    "sha256": "5e6f2800d1ba6653072340daea433a9eb09b1c25d6a60d16158396e45f9f67ee"
+  },
+  {
+    "source": "MT (RAR5)",
+    "bytes": 657346652,
+    "sha256": "8bdc7da22f9e07fcdeb42472365790a8a9c1dea426d78bd9a8f503cbc0f05a79"
+  }
+]

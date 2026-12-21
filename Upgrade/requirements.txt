@@ -1,0 +1,18 @@
+torch==2.7.1
+torchvision==0.22.1
+Pillow==13.0.0
+numpy==2.3.3
+scikit-learn==1.8.0
+matplotlib==3.10.5
+pandas==2.3.3
+opencv-python==4.11.0.86
+ipykernel==6.29.5
+nbclient==0.10.2
+nbformat==5.10.4
+PyMuPDF==1.27.2
+reportlab==5.1.0
+pyarrow==24.0.0
+requests==2.34.0
+scipy==1.17.1
+setuptools==80.9.0
+# Install spiga 0.0.6 separately as explained in README.md
